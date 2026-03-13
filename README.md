@@ -135,42 +135,7 @@
 
 강의실 내부망에서 **같은 네트워크에 있는 사람들도 접속해서 사용할 수 있도록** Tomcat으로 배포해본 경험이 있습니다.
 
-- 예: `ping 172.16.17.204` (내부망에서 서버 PC가 살아있는지 확인)
+- 예: `ping 172.16.17.204`
 - 접속: `http://172.16.17.204:<PORT>/<CONTEXT_PATH>/main.do`
   - `<PORT>`: Tomcat 포트(기본 8080 등)
-  - `<CONTEXT_PATH>`: 서버에 배포된 컨텍스트 경로(프로젝트명 등)
-
----
-
-## 6) GitHub에 올리는 방법(로컬 → 원격)
-
-이 저장소는 **빌드 산출물(`build/`)을 git에서 제외**하도록 `.gitignore`를 추가해두었습니다.
-
-### 6-1. 로컬에서 초기 커밋 만들기
-
-프로젝트 루트(`GlobalOn`)에서:
-
-```bash
-git init
-git add .
-git commit -m "Initial commit"
-```
-
-### 6-2. GitHub에 새 저장소 만든 뒤 push
-
-1. GitHub에서 새 Repository 생성
-2. 안내되는 원격 주소를 연결해서 push
-
-```bash
-git remote add origin <YOUR_REPO_URL>
-git branch -M main
-git push -u origin main
-```
-
----
-
-## 7) 주의 사항 (중요)
-
-- **DB 비밀번호/접속 정보는 절대 git에 올리지 않도록** `DBManager`를 환경변수 기반으로 구성했습니다.
-- 발표 자료(PPT)는 나중에 추가하신다고 해서, 현재 프로젝트에는 포함하지 않았습니다.
-
+  - `<CONTEXT_PATH>`: 서버에 배포된 컨텍스트 경로(http://172.16.17.204:8080/GlobalOn/index.jsp)
